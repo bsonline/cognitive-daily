@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CognitiveDaily — Daily IQ & Cognitive Tracker</title>
+    <meta name="description" content="Daily cognitive assessment grounded in CHC theory with analytics, progress tracking, and configurable test modes.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="cog_daily_icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="cog_daily_icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Cognitive<span>Daily</span></h1>
+            <div id="streak" title="Daily Streak">🔥 <span id="streak-count">0</span></div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="dashboard">Test</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+            <button class="tab-btn" data-tab="history">History</button>
+        </nav>
+
+        <!-- === TAB: DASHBOARD === -->
+        <main id="dashboard" class="view active">
+            <div class="glass-card summary-card">
+                <h2>Today's Challenge</h2>
+                <p>Ready to test your cognitive limits today?</p>
+                <div class="metrics-preview" id="yesterday-metrics"></div>
+                <div id="mode-selector"></div>
+                <p id="lock-msg" class="hidden">You've completed today's test. Great job! Come back tomorrow.</p>
+            </div>
+
+            <!-- Custom Run -->
+            <div class="glass-card">
+                <h3 class="section-title">Custom Practice Run</h3>
+                <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:0.75rem;">
+                    Select domains to practice. Custom runs do <b>not</b> count toward your official tracking.
+                </p>
+                <div class="domain-toggles" id="domain-toggles"></div>
+                <div class="custom-mode-row" id="custom-mode-row"></div>
+                <button id="custom-run-btn" class="secondary-btn" style="margin-top:0.75rem;">Start Custom Run</button>
+            </div>
+        </main>
+
+        <!-- === TAB: ANALYTICS === -->
+        <main id="analytics" class="view">
+            <div class="glass-card">
+                <h2>Summary</h2>
+                <div class="stats-grid" id="stats-grid"></div>
+            </div>
+            <div class="glass-card">
+                <h2>IQ Trend</h2>
+                <p style="color:var(--text-muted);font-size:0.75rem;margin-bottom:0.5rem;">Official tests only · hover for details</p>
+                <canvas id="line-chart" width="540" height="220"></canvas>
+            </div>
+            <div class="glass-card">
+                <h2>Domain Profile</h2>
+                <p style="color:var(--text-muted);font-size:0.75rem;margin-bottom:0.5rem;">Latest scaled scores (1–19) · Wechsler subtest convention</p>
+                <canvas id="radar-chart" width="300" height="300" style="display:block;margin:0 auto;"></canvas>
+            </div>
+            <div class="glass-card">
+                <h2>Domain Comparison</h2>
+                <p style="color:var(--text-muted);font-size:0.75rem;margin-bottom:0.5rem;">Per-domain scaled score trends over time</p>
+                <canvas id="domain-line-chart" width="540" height="220"></canvas>
+            </div>
+        </main>
+
+        <!-- === TAB: HISTORY === -->
+        <main id="history" class="view">
+            <div class="glass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; gap:10px; flex-wrap:wrap;">
+                    <h2 style="margin:0;">Test History</h2>
+                    <div style="display:flex; gap:8px;">
+                        <button id="import-btn" class="secondary-btn" style="padding:0.5rem 1rem; font-size:0.85rem;" title="Import Data">⬇️ Import</button>
+                        <input type="file" id="import-file" style="display:none;" accept=".json">
+                        <button id="export-btn" class="secondary-btn" style="padding:0.5rem 1rem; font-size:0.85rem;" title="Export Data">⬆️ Export</button>
+                    </div>
+                </div>
+                <div id="history-log"></div>
+            </div>
+        </main>
+
+        <!-- === TEST RUNNER (unchanged) === -->
+        <main id="test-runner" class="view">
+            <div class="test-header">
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+                <div id="question-count" class="q-count">1 / 15</div>
+                <div id="timer">00:00</div>
+            </div>
+            <div class="question-container glass-card" id="question-container"></div>
+            <div class="input-container" id="input-container"></div>
+        </main>
+
+        <!-- === RESULTS (unchanged) === -->
+        <main id="results" class="view">
+            <div class="glass-card results-card">
+                <h2>Results</h2>
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <small>IQ Estimate</small>
+                </div>
+                <div id="results-reliability"></div>
+                <div class="metrics-breakdown" id="results-breakdown"></div>
+                <button id="home-btn" class="secondary-btn">Back to Dashboard</button>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
